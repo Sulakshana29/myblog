@@ -1,39 +1,51 @@
 /* ============================================================
    DESIGN TOKENS — Sulakshana Karunarathne Portfolio
+   Theme: Deep Navy & Blue-Green (inspired by NCINGA brand)
    ============================================================ */
 
 :root {
-  /* ── Backgrounds ── */
-  --bg-primary:    hsl(230, 25%, 7%);
-  --bg-secondary:  hsl(230, 20%, 11%);
-  --bg-tertiary:   hsl(230, 18%, 15%);
-  --bg-elevated:   hsl(230, 16%, 18%);
+  /* ── Backgrounds (Deep Navy / Charcoal) ── */
+  --bg-primary:    #060d16;
+  --bg-secondary:  #0a1421;
+  --bg-tertiary:   #0f1d2e;
+  --bg-elevated:   #14253b;
 
-  /* ── Text ── */
-  --text-primary:   hsl(220, 20%, 92%);
-  --text-secondary: hsl(220, 15%, 60%);
-  --text-muted:     hsl(220, 12%, 42%);
+  /* ── Text (High-contrast accessible neutrals) ── */
+  --text-primary:   #eef3f8;
+  --text-secondary: #9fb0c4;
+  --text-muted:     #6c8097;
 
-  /* ── Accent Gradient ── */
-  --accent-purple:  hsl(260, 80%, 65%);
-  --accent-teal:    hsl(180, 80%, 55%);
-  --accent-gradient: linear-gradient(135deg, var(--accent-purple), var(--accent-teal));
-  --accent-gradient-hover: linear-gradient(135deg, hsl(260, 85%, 72%), hsl(180, 85%, 62%));
+  /* ── Brand Accents (NCINGA Blue-Green / Teal + Deep Navy) ── */
+  --accent-brand:   #00a7a5;   /* NCINGA core teal */
+  --accent-teal:    #2dd4bf;   /* Accessible bright teal for dark mode text/icons */
+  --accent-teal-dim:#0e7a7d;   /* Muted teal for borders/subtle fills */
+  --accent-cyan:    #38bdf8;   /* Restrained cool sky accent */
+  --accent-navy:    #0b2d52;   /* NCINGA deep navy */
+  --accent-gradient: linear-gradient(135deg, #2dd4bf 0%, #00a7a5 52%, #38bdf8 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #5eead4 0%, #14b8b5 52%, #60c9f9 100%);
 
-  /* ── Glassmorphism ── */
-  --glass-bg:      hsla(230, 20%, 12%, 0.65);
-  --glass-border:  hsla(220, 20%, 40%, 0.15);
-  --glass-blur:    16px;
+  /* ── Surfaces (Restrained crisp cards, minimal glass) ── */
+  --card-bg:       rgba(11, 22, 36, 0.88);
+  --card-bg-hover: rgba(15, 29, 46, 0.94);
+  --glass-bg:      rgba(6, 13, 22, 0.84);
+  --glass-border:  rgba(148, 175, 200, 0.14);
+  --glass-blur:    14px;
 
   /* ── Borders ── */
-  --border-subtle: hsla(220, 20%, 40%, 0.12);
-  --border-light:  hsla(220, 20%, 50%, 0.2);
+  --border-subtle: rgba(148, 175, 200, 0.12);
+  --border-light:  rgba(45, 212, 191, 0.24);
+  --border-focus:  rgba(45, 212, 191, 0.55);
 
   /* ── Shadows ── */
-  --shadow-sm:  0 2px 8px  hsla(230, 40%, 4%, 0.4);
-  --shadow-md:  0 4px 16px hsla(230, 40%, 4%, 0.5);
-  --shadow-lg:  0 8px 32px hsla(230, 40%, 4%, 0.6);
-  --shadow-glow: 0 0 30px  hsla(260, 80%, 65%, 0.15);
+  --shadow-sm:   0 2px 10px rgba(2, 6, 12, 0.45);
+  --shadow-md:   0 8px 24px rgba(2, 6, 12, 0.5);
+  --shadow-lg:   0 16px 40px rgba(2, 6, 12, 0.62);
+  --shadow-glow: 0 8px 28px rgba(0, 167, 165, 0.14);
+
+  /* ── Proficiency semantic colors ── */
+  --level-handson:  #2dd4bf;
+  --level-working:  #38bdf8;
+  --level-exposure: #94a3b8;
 
   /* ── Typography ── */
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -47,18 +59,18 @@
   --fs-xl:   1.5rem;     /* 24px */
   --fs-2xl:  2rem;       /* 32px */
   --fs-3xl:  2.5rem;     /* 40px */
-  --fs-4xl:  3.5rem;     /* 56px */
-  --fs-5xl:  4.5rem;     /* 72px */
+  --fs-4xl:  3.25rem;    /* 52px */
+  --fs-5xl:  4.25rem;    /* 68px */
 
-  --fw-regular: 400;
-  --fw-medium:  500;
-  --fw-semibold: 600;
-  --fw-bold:    700;
+  --fw-regular:   400;
+  --fw-medium:    500;
+  --fw-semibold:  600;
+  --fw-bold:      700;
   --fw-extrabold: 800;
 
-  --lh-tight:  1.2;
-  --lh-normal: 1.6;
-  --lh-relaxed: 1.8;
+  --lh-tight:   1.18;
+  --lh-normal:  1.6;
+  --lh-relaxed: 1.75;
 
   /* ── Spacing ── */
   --space-xs:  0.25rem;
@@ -68,23 +80,22 @@
   --space-xl:  2rem;
   --space-2xl: 3rem;
   --space-3xl: 4rem;
-  --space-4xl: 6rem;
-  --space-5xl: 8rem;
+  --space-4xl: 5.5rem;
+  --space-5xl: 7rem;
 
   /* ── Border Radius ── */
   --radius-sm:   6px;
   --radius-md:   10px;
-  --radius-lg:   16px;
-  --radius-xl:   24px;
+  --radius-lg:   14px;
+  --radius-xl:   20px;
   --radius-full: 9999px;
 
   /* ── Transitions ── */
-  --transition-fast:   150ms ease;
-  --transition-base:   300ms ease;
-  --transition-slow:   500ms ease;
-  --transition-spring: 400ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --transition-fast: 150ms ease;
+  --transition-base: 260ms ease;
+  --transition-slow: 420ms ease;
 
   /* ── Layout ── */
-  --max-width:    1200px;
-  --nav-height:   72px;
+  --max-width:  1200px;
+  --nav-height: 72px;
 }

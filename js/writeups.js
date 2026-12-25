@@ -13,11 +13,13 @@ export async function initWriteups() {
   if (!container) return;
 
   const more = document.getElementById('writeups-more');
-  more.href = BLOG_URL;
-  more.hidden = false;
+  if (more) {
+    more.href = BLOG_URL;
+    more.hidden = false;
+  }
 
   try {
-    // /api/posts only runs on Vercel; with `vite dev` it 404s and we show the fallback
+    // /api/posts runs on Vercel; in local `vite dev` it returns 404 and falls back cleanly
     const res = await fetch('/api/posts');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const { posts } = await res.json();
@@ -26,8 +28,8 @@ export async function initWriteups() {
   } catch {
     container.innerHTML = `
       <a class="glass-card writeup-card writeup-fallback reveal visible" href="${BLOG_URL}" target="_blank" rel="noopener noreferrer">
-        <h3 class="writeup-title">Read my write-ups on Hashnode</h3>
-        <p class="writeup-summary">Notes on DevSecOps, cloud infrastructure and security engineering from the projects above.</p>
+        <h3 class="writeup-title">Read my technical articles on Hashnode</h3>
+        <p class="writeup-summary">Write-ups covering Android &amp; web application security, OWASP testing, SSRF, Burp Suite, cloud security, and DevSecOps engineering.</p>
         <span class="writeup-read">devseccloud.hashnode.dev ↗</span>
       </a>`;
   }
@@ -52,7 +54,7 @@ function render(container, posts) {
       </div>
       <h3 class="writeup-title">${escapeHtml(post.title)}</h3>
       <p class="writeup-summary">${escapeHtml(post.summary)}</p>
-      <span class="writeup-read">Read on Hashnode ↗</span>
+      <span class="writeup-read">Read article ↗</span>
     </a>
   `).join('');
 }
